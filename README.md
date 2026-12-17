@@ -2,6 +2,9 @@
 
 A weather app where the sky is alive. Built with plain **HTML + CSS + JavaScript**: no frameworks, no libraries, no images.
 
+**▶️ Try it live:** https://pickforddaniel0-hub.github.io/living-sky/  
+**🎬 How I built it (YouTube):** https://youtu.be/N6kebBcZdg8
+
 The background isn't a picture: it's a canvas that paints the real sky of the city you pick, right now. The sun moves along its arc from the real sunrise to the real sunset, clouds drift with the real wind, and rain, snow, fog and lightning show up when they're really happening.
 
 ## ✨ Features
