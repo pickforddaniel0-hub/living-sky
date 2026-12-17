@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Living Sky · Weather</title>
+  <meta name="description" content="A weather app where the sky is alive: real forecasts and an animated sky that matches the weather and time of day, right now." />
+  <meta name="theme-color" content="#8fc3ff" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- The living sky: drawn every frame behind everything else -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <div class="app">
+    <header class="top">
+      <div class="brand"><span class="logo"></span>Living Sky</div>
+
+      <form class="search" id="searchForm" autocomplete="off" role="search">
+        <svg class="search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="searchInput" type="search" placeholder="Search a city…" aria-label="Search a city" />
+        <ul class="suggest" id="suggest" role="listbox"></ul>
+      </form>
+
+      <div class="actions">
+        <button class="pill" id="locBtn" title="Use my location" aria-label="Use my location">
+          <svg viewBox="0 0 24 24"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" class="fill"/></svg>
+        </button>
+        <button class="pill unit" id="unitBtn" aria-label="Switch units">°C</button>
+      </div>
+    </header>
+
+    <main id="main" class="loading">
+      <!-- Hero: where you are and what it's doing -->
+      <section class="hero">
+        <div class="place">
+          <h1 id="city">—</h1>
+          <p id="region"></p>
+        </div>
+        <div class="now">
+          <div class="temp"><span id="temp">--</span><sup>°</sup></div>
+          <div class="cond">
+            <div class="cond-ico" id="condIco"></div>
+            <div>
+              <p id="condText">Loading the sky…</p>
+              <p class="hl" id="hiLo"></p>
+            </div>
+          </div>
+        </div>
+        <p class="clock" id="clock"></p>
+      </section>
+
+      <!-- Next 24 hours, with a smooth temperature curve -->
+      <section class="card hourly">
+        <h2>Next 24 hours</h2>
+        <div class="hours-scroll">
+          <div class="hours" id="hours">
+            <svg class="curve" id="curve" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid">
+        <!-- 7 day forecast -->
+        <section class="card daily">
+          <h2>7-day forecast</h2>
+          <ul id="days"></ul>
+        </section>
+
+        <!-- The small details -->
+        <section class="details" id="details"></section>
+      </div>
+
+      <footer class="foot">
+        Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+        · Made with HTML, CSS &amp; JavaScript · <a href="https://github.com/pickforddaniel0-hub/living-sky" target="_blank" rel="noopener">Source</a>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/sky.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
